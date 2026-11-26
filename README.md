@@ -11,3 +11,9 @@ docker run --rm -v postgres-server-master_data:/data -v ${PWD}:/backup alpine ta
 
 docker volume create pgadmin_data
 docker run --rm -v pgadmin_data:/data -v ${PWD}:/backup alpine tar xzvf /backup/pgadmin_backup_tar.gz -C /data
+
+
+//
+
+docker exec -t postgres-server pg_dumpall -c -U myuser123 > ~/full_db.sql
+
